@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Solicitação de Peças</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #fff; color: #333; margin: 50px; }
+        h1 { color: #f37021; }
+        label { display: block; margin-top: 10px; }
+        select, input { padding: 5px; width: 300px; }
+        button { margin-top: 20px; padding: 10px 20px; background-color: #f37021; color: #fff; border: none; cursor: pointer; }
+        button:hover { background-color: #d85c1c; }
+    </style>
+</head>
+<body>
+    <h1>Solicitação de Peças</h1>
+    <form method="POST">
+        <label>Nome:</label>
+        <input type="text" name="nome" required>
+
+        <label>Peça:</label>
+        <select name="peca" required>
+            {% for p in pecas %}
+                <option value="{{ p.descricao }}">{{ p.descricao }} (Código: {{ p.codigo }})</option>
+            {% endfor %}
+        </select>
+
+        <label>Quantidade:</label>
+        <input type="number" name="quantidade" min="1" required>
+
+        <button type="submit">Gerar PDF</button>
+    </form>
+    <p><a href="/admin">Ver histórico</a></p>
+</body>
+</html>

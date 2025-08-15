@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Histórico de Solicitações</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #fff; color: #333; margin: 50px; }
+        h1 { color: #f37021; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f37021; color: #fff; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        a { color: #f37021; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>Histórico de Solicitações</h1>
+    <table>
+        <tr>
+            <th>Nome</th>
+            <th>Peça</th>
+            <th>Quantidade</th>
+            <th>Data</th>
+        </tr>
+        {% for h in historico %}
+        <tr>
+            <td>{{ h[0] }}</td>
+            <td>{{ h[1] }}</td>
+            <td>{{ h[2] }}</td>
+            <td>{{ h[3] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <p><a href="/">Voltar ao formulário</a></p>
+</body>
+</html>
